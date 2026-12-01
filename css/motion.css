@@ -710,3 +710,95 @@
 .pricing-card.featured:hover {
   border-color: transparent;
 }
+
+/* =========================================================
+   모바일 레이아웃 정리 (헤더 · 히어로 · 섹션 간격)
+   ========================================================= */
+@media (max-width: 768px) {
+  /* 헤더: 1행 = 로고 + 견적 버튼, 2행 = 가로 스크롤 메뉴 */
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo actions"
+      "nav  nav";
+    align-items: center;
+    gap: 0 12px;
+    min-height: 0;
+    padding-top: 12px;
+  }
+  .brand-logo { grid-area: logo; }
+  .brand-logo-img { height: 28px; }
+  .header-actions { grid-area: actions; gap: 10px; }
+  .header-actions .btn-primary {
+    padding: 9px 16px;
+    font-size: 13px;
+    border-radius: 999px;
+  }
+  .main-nav {
+    grid-area: nav;
+    flex-wrap: nowrap;
+    gap: 24px;
+    overflow-x: auto;
+    margin: 8px -20px 0;
+    padding: 10px 20px 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 14px;
+  }
+  .main-nav a::after { bottom: -4px; }
+
+  /* 히어로 */
+  .hero-full {
+    min-height: 0;
+    padding: 64px 0 72px;
+  }
+  .hero-inner { padding: 0 24px; }
+  .hero-inner h1.hero-title {
+    font-size: clamp(26px, 7.6vw, 32px);
+    line-height: 1.32;
+    margin: 0 0 16px;
+  }
+  .hero-desc {
+    font-size: 15px !important;
+    line-height: 1.6;
+    margin: 0 auto 28px !important;
+    max-width: 300px;
+  }
+  .hero-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    max-width: 320px;
+    margin: 0 auto 32px;
+  }
+  .hero-list span {
+    padding: 10px 8px;
+    font-size: 13px;
+    border-radius: 10px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-cta {
+    padding: 15px 44px;
+    font-size: 16px;
+  }
+
+  /* 섹션 간격 */
+  .section { padding: 56px 0; }
+  .section-head { margin-bottom: 28px; }
+  .section-head p,
+  .card p,
+  .faq-answer { word-break: keep-all; }
+  section[id] { scroll-margin-top: 110px; }
+}
+
+@media (max-width: 480px) {
+  /* 하단 전화 버튼(fab)이 있으므로 헤더 전화번호는 숨김 */
+  .tel-link { display: none; }
+}
