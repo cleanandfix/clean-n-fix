@@ -101,20 +101,22 @@
             <p>생활 얼룩, 미세먼지, 집진드기, 냄새까지 섬유 손상을 최소화하며 깊숙이 세척합니다.</p>
             <span class="card-more">8단계 공정 자세히 보기 <span aria-hidden="true">→</span></span>
           </a>
-          <article class="card">
+          <a href="appliance.html" class="card card-link" aria-label="에어컨 &amp; 세탁기 청소·수리 - 공정 안내 보기">
             <div class="service-thumb">
               <img src="assets/service_02.jpg" alt="가전 분해 청소 및 정비" loading="lazy" onerror="this.remove();" />
             </div>
             <h3>에어컨 &amp; 세탁기 청소·수리</h3>
             <p>에어컨·세탁기 내부의 곰팡이와 찌든 때를 분해 세척하고 점검까지 함께 진행합니다.</p>
-          </article>
-          <article class="card">
+            <span class="card-more">8단계 공정 자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="space.html" class="card card-link" aria-label="상가 계단 &amp; 유리창 청소 - 공정 안내 보기">
             <div class="service-thumb">
               <img src="assets/service_03.jpg" alt="카펫 계단 맞춤 케어" loading="lazy" onerror="this.remove();" />
             </div>
             <h3>상가 계단 &amp; 유리창 청소</h3>
             <p>가정, 상가, 오피스 등 공간 조건에 맞춘 정기·비정기 케어 솔루션을 제공합니다.</p>
-          </article>
+            <span class="card-more">8단계 공정 자세히 보기 <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
@@ -125,40 +127,249 @@
           <h2>요금 안내</h2>
           <p>항목과 오염도에 따라 합리적인 기준가를 안내해 드리며, 사진 상담 후 확정 견적을 드립니다.</p>
         </div>
-        <div class="grid-3">
-          <article class="pricing-card">
-            <span class="plan-tag">BASIC</span>
-            <h3>1인용 소파 / 싱글 매트리스</h3>
-            <p class="price">50,000원 ~</p>
-            <ul>
-              <li>건식 고속 진동 태핑 케어</li>
-              <li>고온 스팀 살균 및 전처리</li>
-              <li>습식 익스트렉션 세척 및 연무 마무리</li>
-            </ul>
-            <button type="button" class="btn-outline select-plan-btn" data-plan="1인용 소파 / 싱글 매트리스 (50,000원 ~)">견적 문의하기</button>
-          </article>
-          <article class="pricing-card featured">
-            <span class="plan-tag">POPULAR</span>
-            <h3>3~4인용 패브릭 소파 / 퀸 매트리스</h3>
-            <p class="price">90,000원 ~</p>
-            <ul>
-              <li>패밀리·키즈 안심 얼룩 전처리</li>
-              <li>델핀 건식 + 카처 습식 복합 케어</li>
-              <li>피톤치드 연무 및 우드 호텔향 에어케어</li>
-            </ul>
-            <button type="button" class="btn-primary select-plan-btn" data-plan="3~4인용 소파 / 퀸 매트리스 (90,000원 ~)">견적 문의하기</button>
-          </article>
-          <article class="pricing-card">
+
+        <div class="price-tabs" role="tablist" aria-label="요금 품목">
+          <button type="button" class="price-tab active" role="tab" id="price-tab-mattress" aria-controls="price-panel-mattress" aria-selected="true" data-price-tab="mattress">매트리스</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-fabric" aria-controls="price-panel-fabric" aria-selected="false" data-price-tab="fabric">직물 소파</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-leather" aria-controls="price-panel-leather" aria-selected="false" data-price-tab="leather">가죽 소파</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-carpet" aria-controls="price-panel-carpet" aria-selected="false" data-price-tab="carpet">카펫 · 러그</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-aircon" aria-controls="price-panel-aircon" aria-selected="false" data-price-tab="aircon">에어컨</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-stairs" aria-controls="price-panel-stairs" aria-selected="false" data-price-tab="stairs">계단 청소</button>
+        </div>
+
+        <div class="price-board" data-reveal="up">
+          <div class="price-panel" role="tabpanel" id="price-panel-mattress" aria-labelledby="price-tab-mattress">
+            <p class="price-basis">사이즈 기준</p>
+            <div class="price-row price-head" aria-hidden="true"><span>규격</span><span>건식 케어</span><span>습식 케어</span></div>
+            <div class="price-row">
+              <div class="price-size"><strong>싱글 · 슈퍼싱글</strong><span>1인 규격</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="매트리스 싱글 · 슈퍼싱글 · 건식 케어 (60,000원)"><span class="price-cell-label">건식</span><span class="price-amount">60,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="매트리스 싱글 · 슈퍼싱글 · 습식 케어 (100,000원)"><span class="price-cell-label">습식</span><span class="price-amount">100,000원</span></button>
+            </div>
+            <div class="price-row popular">
+              <div class="price-size"><strong>더블 · 퀸</strong><span>2인 규격</span> <em class="price-pop">인기</em></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="매트리스 더블 · 퀸 · 건식 케어 (70,000원)"><span class="price-cell-label">건식</span><span class="price-amount">70,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="매트리스 더블 · 퀸 · 습식 케어 (110,000원)"><span class="price-cell-label">습식</span><span class="price-amount">110,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>킹</strong><span>대형 규격</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="매트리스 킹 · 건식 케어 (80,000원)"><span class="price-cell-label">건식</span><span class="price-amount">80,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="매트리스 킹 · 습식 케어 (120,000원)"><span class="price-cell-label">습식</span><span class="price-amount">120,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>라지킹</strong><span>특대형 규격</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="매트리스 라지킹 · 건식 케어 (90,000원)"><span class="price-cell-label">건식</span><span class="price-amount">90,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="매트리스 라지킹 · 습식 케어 (130,000원)"><span class="price-cell-label">습식</span><span class="price-amount">130,000원</span></button>
+            </div>
+            <div class="price-addon">
+              <span><strong>별도 옵션</strong> 토퍼 · 매트리스 커버 케어</span>
+              <button type="button" class="price-cell select-plan-btn" data-plan="매트리스 별도 옵션 · 토퍼·매트리스 커버 케어 (+20,000원)"><span class="price-amount">+20,000원</span></button>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-fabric" aria-labelledby="price-tab-fabric" hidden>
+            <p class="price-basis">가로 총 길이(팔걸이 포함) 기준</p>
+            <div class="price-row price-head" aria-hidden="true"><span>규격</span><span>건식 케어</span><span>습식 케어</span></div>
+            <div class="price-row">
+              <div class="price-size"><strong>1인용</strong><span>80cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 1인용 · 건식 케어 (20,000원)"><span class="price-cell-label">건식</span><span class="price-amount">20,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 1인용 · 습식 케어 (50,000원)"><span class="price-cell-label">습식</span><span class="price-amount">50,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>2인용</strong><span>150cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 2인용 · 건식 케어 (40,000원)"><span class="price-cell-label">건식</span><span class="price-amount">40,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 2인용 · 습식 케어 (80,000원)"><span class="price-cell-label">습식</span><span class="price-amount">80,000원</span></button>
+            </div>
+            <div class="price-row popular">
+              <div class="price-size"><strong>3인용</strong><span>200cm 이하</span> <em class="price-pop">인기</em></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 3인용 · 건식 케어 (60,000원)"><span class="price-cell-label">건식</span><span class="price-amount">60,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 3인용 · 습식 케어 (100,000원)"><span class="price-cell-label">습식</span><span class="price-amount">100,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>4인용</strong><span>250cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 4인용 · 건식 케어 (80,000원)"><span class="price-cell-label">건식</span><span class="price-amount">80,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 4인용 · 습식 케어 (120,000원)"><span class="price-cell-label">습식</span><span class="price-amount">120,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>5인용</strong><span>300cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 5인용 · 건식 케어 (100,000원)"><span class="price-cell-label">건식</span><span class="price-amount">100,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 5인용 · 습식 케어 (140,000원)"><span class="price-cell-label">습식</span><span class="price-amount">140,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>6인용</strong><span>350cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="직물 소파 6인용 · 건식 케어 (110,000원)"><span class="price-cell-label">건식</span><span class="price-amount">110,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="직물 소파 6인용 · 습식 케어 (160,000원)"><span class="price-cell-label">습식</span><span class="price-amount">160,000원</span></button>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-leather" aria-labelledby="price-tab-leather" hidden>
+            <p class="price-basis">가로 총 길이(팔걸이 포함) 기준 · 가죽 전용 클리닝 단일 옵션</p>
+            <div class="price-row price-head single" aria-hidden="true"><span>규격</span><span>가죽 클리닝</span></div>
+            <div class="price-row single">
+              <div class="price-size"><strong>1인용</strong><span>80cm 이하</span></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 1인용 · 가죽 클리닝 (60,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">60,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>2인용</strong><span>150cm 이하</span></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 2인용 · 가죽 클리닝 (90,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">90,000원</span></button>
+            </div>
+            <div class="price-row single popular">
+              <div class="price-size"><strong>3인용</strong><span>200cm 이하</span> <em class="price-pop">인기</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 3인용 · 가죽 클리닝 (110,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">110,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>4인용</strong><span>250cm 이하</span></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 4인용 · 가죽 클리닝 (130,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">130,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>5인용</strong><span>300cm 이하</span></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 5인용 · 가죽 클리닝 (150,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">150,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>6인용</strong><span>350cm 이하</span></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="가죽 소파 6인용 · 가죽 클리닝 (170,000원)"><span class="price-cell-label">가죽 클리닝</span><span class="price-amount">170,000원</span></button>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-carpet" aria-labelledby="price-tab-carpet" hidden>
+            <p class="price-basis">긴 변(가로) 길이 기준 · 모르시면 현장에서 확인 후 안내</p>
+            <div class="price-row price-head" aria-hidden="true"><span>규격</span><span>건식 케어</span><span>습식 케어</span></div>
+            <div class="price-row">
+              <div class="price-size"><strong>1M 이하</strong><span>긴 변 100cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="카펫 · 러그 1M 이하 · 건식 케어 (40,000원)"><span class="price-cell-label">건식</span><span class="price-amount">40,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="카펫 · 러그 1M 이하 · 습식 케어 (60,000원)"><span class="price-cell-label">습식</span><span class="price-amount">60,000원</span></button>
+            </div>
+            <div class="price-row popular">
+              <div class="price-size"><strong>2M 이하</strong><span>긴 변 200cm 이하</span> <em class="price-pop">인기</em></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="카펫 · 러그 2M 이하 · 건식 케어 (60,000원)"><span class="price-cell-label">건식</span><span class="price-amount">60,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="카펫 · 러그 2M 이하 · 습식 케어 (100,000원)"><span class="price-cell-label">습식</span><span class="price-amount">100,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>3M 이하</strong><span>긴 변 300cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="카펫 · 러그 3M 이하 · 건식 케어 (80,000원)"><span class="price-cell-label">건식</span><span class="price-amount">80,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="카펫 · 러그 3M 이하 · 습식 케어 (120,000원)"><span class="price-cell-label">습식</span><span class="price-amount">120,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>4M 이하</strong><span>긴 변 400cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="카펫 · 러그 4M 이하 · 건식 케어 (100,000원)"><span class="price-cell-label">건식</span><span class="price-amount">100,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="카펫 · 러그 4M 이하 · 습식 케어 (140,000원)"><span class="price-cell-label">습식</span><span class="price-amount">140,000원</span></button>
+            </div>
+            <div class="price-row">
+              <div class="price-size"><strong>5M 이하</strong><span>긴 변 500cm 이하</span></div>
+              <button type="button" class="price-cell select-plan-btn" data-plan="카펫 · 러그 5M 이하 · 건식 케어 (120,000원)"><span class="price-cell-label">건식</span><span class="price-amount">120,000원</span></button>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="카펫 · 러그 5M 이하 · 습식 케어 (160,000원)"><span class="price-cell-label">습식</span><span class="price-amount">160,000원</span></button>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-aircon" aria-labelledby="price-tab-aircon" hidden>
+            <p class="price-basis">에어컨 종류 기준 · 분해 세척 1대 할인가</p>
+            <div class="price-row price-head single" aria-hidden="true"><span>종류</span><span>할인가</span></div>
+            <div class="price-row single">
+              <div class="price-size"><strong>벽걸이 에어컨</strong><em class="price-off">25% OFF</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 벽걸이 에어컨 청소 (60,000원)"><s class="price-orig">80,000원</s><span class="price-amount">60,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>스탠드 에어컨</strong><em class="price-off">38% OFF</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 스탠드 에어컨 청소 (80,000원)"><s class="price-orig">130,000원</s><span class="price-amount">80,000원</span></button>
+            </div>
+            <div class="price-row single popular">
+              <div class="price-size"><strong>벽걸이 + 스탠드</strong><em class="price-off">32% OFF</em> <em class="price-pop">인기</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 벽걸이 + 스탠드 세트 청소 (130,000원)"><s class="price-orig">190,000원</s><span class="price-amount">130,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>천정형 1WAY</strong><em class="price-off">36% OFF</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 천정형 1WAY 청소 (70,000원)"><s class="price-orig">110,000원</s><span class="price-amount">70,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>천정형 4WAY</strong><em class="price-off">40% OFF</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 천정형 4WAY 청소 (90,000원)"><s class="price-orig">150,000원</s><span class="price-amount">90,000원</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>업소용 냉난방기</strong><em class="price-off">40% OFF</em></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 업소용 냉난방기 청소 (90,000원)"><s class="price-orig">150,000원</s><span class="price-amount">90,000원</span></button>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-stairs" aria-labelledby="price-tab-stairs" hidden>
+            <p class="price-basis">건물 층수 · 방문 횟수 기준 정기 계단 청소</p>
+            <div class="price-group">
+              <h4 class="price-group-title">3층 계단 청소</h4>
+              <div class="price-row price-head triple" aria-hidden="true"><span>종목</span><span>주 1회</span><span>주 2회</span><span>주 3회</span></div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>상가계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 상가계단 청소 · 주 1회 (80,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">80,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 상가계단 청소 · 주 2회 (160,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">160,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="3층 상가계단 청소 · 주 3회 (220,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">220,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>빌라계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 빌라계단 청소 · 주 1회 (70,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">70,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 빌라계단 청소 · 주 2회 (140,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">140,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="3층 빌라계단 청소 · 주 3회 (200,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">200,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>원룸계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 원룸계단 청소 · 주 1회 (70,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">70,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="3층 원룸계단 청소 · 주 2회 (140,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">140,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="3층 원룸계단 청소 · 주 3회 (200,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">200,000원</span></button>
+              </div>
+            </div>
+            <div class="price-group">
+              <h4 class="price-group-title">4층 계단 청소</h4>
+              <div class="price-row price-head triple" aria-hidden="true"><span>종목</span><span>주 1회</span><span>주 2회</span><span>주 3회</span></div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>상가계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 상가계단 청소 · 주 1회 (90,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">90,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 상가계단 청소 · 주 2회 (180,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">180,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="4층 상가계단 청소 · 주 3회 (270,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">270,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>빌라계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 빌라계단 청소 · 주 1회 (80,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">80,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 빌라계단 청소 · 주 2회 (160,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">160,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="4층 빌라계단 청소 · 주 3회 (220,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">220,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>원룸계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 원룸계단 청소 · 주 1회 (80,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">80,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="4층 원룸계단 청소 · 주 2회 (160,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">160,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="4층 원룸계단 청소 · 주 3회 (220,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">220,000원</span></button>
+              </div>
+            </div>
+            <div class="price-group">
+              <h4 class="price-group-title">5층 계단 청소</h4>
+              <div class="price-row price-head triple" aria-hidden="true"><span>종목</span><span>주 1회</span><span>주 2회</span><span>주 3회</span></div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>상가계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 상가계단 청소 · 주 1회 (100,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">100,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 상가계단 청소 · 주 2회 (200,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">200,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="5층 상가계단 청소 · 주 3회 (280,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">280,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>빌라계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 빌라계단 청소 · 주 1회 (90,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">90,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 빌라계단 청소 · 주 2회 (180,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">180,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="5층 빌라계단 청소 · 주 3회 (250,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">250,000원</span></button>
+              </div>
+              <div class="price-row triple">
+                <div class="price-size"><strong>원룸계단</strong></div>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 원룸계단 청소 · 주 1회 (90,000원)"><span class="price-cell-label">주 1회</span><span class="price-amount">90,000원</span></button>
+                <button type="button" class="price-cell select-plan-btn" data-plan="5층 원룸계단 청소 · 주 2회 (180,000원)"><span class="price-cell-label">주 2회</span><span class="price-amount">180,000원</span></button>
+                <button type="button" class="price-cell wet select-plan-btn" data-plan="5층 원룸계단 청소 · 주 3회 (250,000원)"><span class="price-cell-label">주 3회</span><span class="price-amount">250,000원</span></button>
+              </div>
+            </div>
+            <div class="price-addon">
+              <span><strong>추가 옵션</strong> E/V(엘리베이터) +10,000원 · 복도 연장 +10,000원</span>
+            </div>
+            <p class="price-note">※ 건물·계단·복도 크기 및 현장 상태에 따라 견적이 달라질 수 있습니다.</p>
+          </div>
+          <div class="price-foot">
+            <p>* 표기 가격은 VAT 별도이며, 현장 상태에 따라 달라질 수 있습니다. 가격을 누르면 해당 항목으로 견적 문의가 시작됩니다.</p>
+          </div>
+        </div>
+
+        <div class="price-custom" data-reveal="up">
+          <div>
             <span class="plan-tag">CUSTOM</span>
             <h3>코너형 소파 / 가전 · 공간 패키지</h3>
-            <p class="price">맞춤 견적</p>
-            <ul>
-              <li>다인용·카우치형 소파 및 매트리스 복수 구성</li>
-              <li>에어컨·세탁기 분해 세척 및 상가/계단 케어</li>
-              <li>현장 및 사진 확인 후 투명 견적 제공</li>
-            </ul>
-            <button type="button" class="btn-outline select-plan-btn" data-plan="코너형 소파 / 가전·공간 패키지 (맞춤 견적)">견적 문의하기</button>
-          </article>
+            <p>다인용·카우치형 소파, 에어컨·세탁기 분해 세척, 상가 계단·유리창 케어는 사진 확인 후 맞춤 견적으로 안내해 드립니다.</p>
+          </div>
+          <button type="button" class="btn-outline select-plan-btn" data-plan="코너형 소파 / 가전·공간 패키지 (맞춤 견적)">맞춤 견적 문의</button>
         </div>
       </div>
     </section>
@@ -166,7 +377,7 @@
     <section id="faq" class="section">
       <div class="container narrow">
         <div class="section-head">
-          <h2>자주 묻는 질문</h2>
+          <h2>자주 묻는 질문 (FAQ)</h2>
           <p>서비스 진행 전 고객님들이 가장 많이 궁금해하시는 내용입니다.</p>
         </div>
         <div class="faq-list" id="faqList"></div>

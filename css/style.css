@@ -204,7 +204,7 @@ a {
 }
 
 .main-nav a:hover {
-  color: var(--primary);
+  color: var(--text-main);
 }
 
 .header-actions {
@@ -240,7 +240,7 @@ a {
 }
 
 .btn-primary:hover {
-  background: var(--primary-dark);
+  background: var(--primary);
 }
 
 .btn-secondary {
@@ -260,7 +260,7 @@ a {
 }
 
 .btn-outline:hover {
-  background: var(--primary-soft);
+  background: #ffffff;
 }
 
 .full-width {
@@ -618,10 +618,8 @@ a {
   transition: border-color 0.2s ease, box-shadow 0.3s ease;
 }
 
-.card-link:hover,
 .card-link:focus-visible {
   border-color: var(--primary);
-  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
 }
 
 .card-link:focus-visible {
@@ -750,5 +748,363 @@ a {
   .page-cta-actions,
   .page-cta-actions > * {
     width: 100%;
+  }
+}
+
+/* 공정 카드: 이미지가 없는 경우 */
+.card.no-thumb .step-code {
+  align-self: flex-start;
+  font-size: 13px;
+  color: #ffffff;
+  background: var(--primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.card.no-thumb .step-equip {
+  margin-top: auto;
+}
+
+/* 공정 카드: 우측 상단 일러스트 아이콘 */
+.card.has-icon .step-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card.has-icon .step-head-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.card.has-icon .step-head-text h3 {
+  margin: 0;
+  word-break: keep-all;
+}
+
+.card.has-icon .step-icon {
+  flex-shrink: 0;
+  width: 104px;
+  height: auto;
+  margin: -6px -6px 0 0;
+}
+
+@media (max-width: 480px) {
+  .card.has-icon .step-icon {
+    width: 88px;
+  }
+}
+
+/* =========================================================
+   요금 안내: 품목 탭 + 규격별 요금표
+   ========================================================= */
+.price-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.price-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.price-tab {
+  flex-shrink: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-sub);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.price-tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.price-board {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.price-basis {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-row.single > :last-child {
+  grid-column: 3;
+}
+
+.price-row:last-of-type {
+  border-bottom: none;
+}
+
+.price-head {
+  padding: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.price-head span:not(:first-child) {
+  text-align: right;
+  padding-right: 16px;
+}
+
+.price-size {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.price-size strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.price-size span {
+  font-size: 12px;
+  color: var(--text-sub);
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.price-pop {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.price-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.price-cell.wet {
+  background: var(--primary-soft);
+  border-color: #d4e3f4;
+}
+
+
+.price-cell-label {
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.price-amount {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-cell.wet .price-amount {
+  color: var(--primary);
+}
+
+.price-addon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.price-addon strong {
+  color: var(--primary);
+  margin-right: 6px;
+}
+
+.price-addon .price-cell {
+  width: auto;
+}
+
+.price-foot {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.price-custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.price-custom > div {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.price-custom p {
+  color: var(--text-sub);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .price-board {
+    padding: 16px;
+  }
+
+  .price-head {
+    display: none;
+  }
+
+  .price-row,
+  .price-row.single {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .price-size {
+    grid-column: 1 / -1;
+  }
+
+  .price-row.single .price-cell {
+    grid-column: 1 / -1;
+  }
+
+  .price-cell {
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+
+  .price-cell-label {
+    display: inline;
+  }
+
+  .price-amount {
+    font-size: 16px;
+  }
+
+  .price-custom .btn-outline {
+    width: 100%;
+  }
+}
+
+/* 요금 안내: 에어컨 할인가 / 계단 청소 표 */
+.price-off {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+  color: #e5484d;
+  background: #fdecec;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.price-orig {
+  font-size: 13px;
+  color: var(--text-sub);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.price-group + .price-group {
+  margin-top: 18px;
+}
+
+.price-group-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 4px;
+}
+
+.price-row.triple {
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
+}
+
+.price-group .price-row:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .price-row.triple {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+
+  .price-row.triple .price-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 10px;
+  }
+
+  .price-row.triple .price-amount {
+    font-size: 14px;
+  }
+
+  .price-row.single .price-cell .price-orig {
+    margin-right: auto;
   }
 }
