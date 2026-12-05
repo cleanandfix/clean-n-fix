@@ -496,6 +496,53 @@ a {
 .review-card p {
   color: var(--text-main);
   font-size: 14px;
+  line-height: 1.7;
+  word-break: keep-all;
+  flex: 1;
+}
+
+/* 후기 사진 */
+.review-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--primary-soft);
+  margin-bottom: 4px;
+}
+
+.review-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .review-thumb img {
+  transform: scale(1.04);
+}
+
+.review-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-tag {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.review-stars {
+  color: #f5b301;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .review-card strong {
@@ -1107,4 +1154,20 @@ a {
   .price-row.single .price-cell .price-orig {
     margin-right: auto;
   }
+}
+
+/* 요금 안내: 상담 항목 */
+.price-consult-group {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.price-consult-group .price-note {
+  margin: 0 0 4px;
+}
+
+.price-cell.consult .price-amount {
+  color: var(--primary);
+  font-size: 16px;
 }

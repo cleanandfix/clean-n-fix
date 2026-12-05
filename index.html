@@ -131,6 +131,7 @@
           <button type="button" class="price-tab" role="tab" id="price-tab-leather" aria-controls="price-panel-leather" aria-selected="false" data-price-tab="leather">가죽 소파</button>
           <button type="button" class="price-tab" role="tab" id="price-tab-carpet" aria-controls="price-panel-carpet" aria-selected="false" data-price-tab="carpet">카펫 · 러그</button>
           <button type="button" class="price-tab" role="tab" id="price-tab-aircon" aria-controls="price-panel-aircon" aria-selected="false" data-price-tab="aircon">에어컨</button>
+          <button type="button" class="price-tab" role="tab" id="price-tab-washer" aria-controls="price-panel-washer" aria-selected="false" data-price-tab="washer">세탁기</button>
           <button type="button" class="price-tab" role="tab" id="price-tab-stairs" aria-controls="price-panel-stairs" aria-selected="false" data-price-tab="stairs">계단 청소</button>
         </div>
 
@@ -255,31 +256,87 @@
             </div>
           </div>
           <div class="price-panel" role="tabpanel" id="price-panel-aircon" aria-labelledby="price-tab-aircon" hidden>
-            <p class="price-basis">에어컨 종류 기준 · 분해 세척 1대 할인가</p>
-            <div class="price-row price-head single" aria-hidden="true"><span>종류</span><span>할인가</span></div>
+            <p class="price-basis">에어컨 분해청소 · 완전 분해 · 친환경 약품 고압세척 · 피톤치드 살균 포함</p>
+            <div class="price-row price-head single" aria-hidden="true"><span>종류</span><span>기본가</span></div>
             <div class="price-row single">
-              <div class="price-size"><strong>벽걸이 에어컨</strong><em class="price-off">25% OFF</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 벽걸이 에어컨 청소 (60,000원)"><s class="price-orig">80,000원</s><span class="price-amount">60,000원</span></button>
+              <div class="price-size"><strong>벽걸이 에어컨</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 벽걸이 에어컨 분해청소 (80,000원~)"><span class="price-amount">80,000원~</span></button>
             </div>
             <div class="price-row single">
-              <div class="price-size"><strong>스탠드 에어컨</strong><em class="price-off">38% OFF</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 스탠드 에어컨 청소 (80,000원)"><s class="price-orig">130,000원</s><span class="price-amount">80,000원</span></button>
-            </div>
-            <div class="price-row single popular">
-              <div class="price-size"><strong>벽걸이 + 스탠드</strong><em class="price-off">32% OFF</em> <em class="price-pop">인기</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 벽걸이 + 스탠드 세트 청소 (130,000원)"><s class="price-orig">190,000원</s><span class="price-amount">130,000원</span></button>
+              <div class="price-size"><strong>스탠드 에어컨</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 스탠드 에어컨 분해청소 (120,000원~)"><span class="price-amount">120,000원~</span></button>
             </div>
             <div class="price-row single">
-              <div class="price-size"><strong>천정형 1WAY</strong><em class="price-off">36% OFF</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 천정형 1WAY 청소 (70,000원)"><s class="price-orig">110,000원</s><span class="price-amount">70,000원</span></button>
+              <div class="price-size"><strong>2in1 에어컨</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 2in1 에어컨 분해청소 (160,000원~)"><span class="price-amount">160,000원~</span></button>
             </div>
             <div class="price-row single">
-              <div class="price-size"><strong>천정형 4WAY</strong><em class="price-off">40% OFF</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 천정형 4WAY 청소 (90,000원)"><s class="price-orig">150,000원</s><span class="price-amount">90,000원</span></button>
+              <div class="price-size"><strong>시스템 1way</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 시스템 1way 분해청소 (100,000원~)"><span class="price-amount">100,000원~</span></button>
             </div>
             <div class="price-row single">
-              <div class="price-size"><strong>업소용 냉난방기</strong><em class="price-off">40% OFF</em></div>
-              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 업소용 냉난방기 청소 (90,000원)"><s class="price-orig">150,000원</s><span class="price-amount">90,000원</span></button>
+              <div class="price-size"><strong>시스템 2way</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 시스템 2way 분해청소 (120,000원~)"><span class="price-amount">120,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>시스템 4way</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="에어컨 시스템 4way 분해청소 (140,000원~)"><span class="price-amount">140,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>영업용 대형 스탠드</strong></div>
+              <button type="button" class="price-cell wet consult select-plan-btn" data-plan="에어컨 영업용 대형 스탠드 (상담)"><span class="price-amount">상담</span></button>
+            </div>
+            <div class="price-group price-consult-group">
+              <h4 class="price-group-title">에어컨 냉매(가스) 충전 · 수리</h4>
+              <p class="price-note">제품 상태와 작업 내용에 따라 금액이 달라져요</p>
+              <div class="price-row single">
+                <div class="price-size"><strong>에어컨 냉매(가스) 충전</strong></div>
+                <button type="button" class="price-cell wet consult select-plan-btn" data-plan="에어컨 냉매(가스) 충전 (상담)"><span class="price-amount">상담</span></button>
+              </div>
+              <div class="price-row single">
+                <div class="price-size"><strong>에어컨 수리</strong></div>
+                <button type="button" class="price-cell wet consult select-plan-btn" data-plan="에어컨 수리 (상담)"><span class="price-amount">상담</span></button>
+              </div>
+              <div class="price-row single">
+                <div class="price-size"><strong>에어컨 청소 공동구매 할인</strong></div>
+                <button type="button" class="price-cell wet consult select-plan-btn" data-plan="에어컨 청소 공동구매 할인 (상담)"><span class="price-amount">상담</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="price-panel" role="tabpanel" id="price-panel-washer" aria-labelledby="price-tab-washer" hidden>
+            <p class="price-basis">세탁기 분해청소 · 통 안쪽 물때와 곰팡이까지, 간편 세척과는 다른 완전 분해</p>
+            <div class="price-row price-head single" aria-hidden="true"><span>종류</span><span>기본가</span></div>
+            <div class="price-row single">
+              <div class="price-size"><strong>통돌이 세탁기</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="세탁기 통돌이 세탁기 분해청소 (80,000원~)"><span class="price-amount">80,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>드럼 세탁기</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="세탁기 드럼 세탁기 분해청소 (120,000원~)"><span class="price-amount">120,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>건조기</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="세탁기 건조기 분해청소 (150,000원~)"><span class="price-amount">150,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>드럼 세탁기 2단</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="세탁기 드럼 세탁기 2단 분해청소 (200,000원~)"><span class="price-amount">200,000원~</span></button>
+            </div>
+            <div class="price-row single">
+              <div class="price-size"><strong>드럼 세탁기 + 건조기 2단</strong></div>
+              <button type="button" class="price-cell wet select-plan-btn" data-plan="세탁기 드럼 세탁기 + 건조기 2단 분해청소 (250,000원~)"><span class="price-amount">250,000원~</span></button>
+            </div>
+            <div class="price-group price-consult-group">
+              <h4 class="price-group-title">세탁기 수리</h4>
+              <p class="price-note">제품 상태와 작업 내용에 따라 금액이 달라져요</p>
+              <div class="price-row single">
+                <div class="price-size"><strong>세탁기 수리</strong></div>
+                <button type="button" class="price-cell wet consult select-plan-btn" data-plan="세탁기 수리 (상담)"><span class="price-amount">상담</span></button>
+              </div>
+              <div class="price-row single">
+                <div class="price-size"><strong>세탁기 청소 공동구매 할인</strong></div>
+                <button type="button" class="price-cell wet consult select-plan-btn" data-plan="세탁기 청소 공동구매 할인 (상담)"><span class="price-amount">상담</span></button>
+              </div>
             </div>
           </div>
           <div class="price-panel" role="tabpanel" id="price-panel-stairs" aria-labelledby="price-tab-stairs" hidden>
@@ -389,16 +446,37 @@
         </div>
         <div class="grid-3">
           <article class="card review-card">
-            <p>"아이가 소파에 흘린 음료 얼룩과 묵은 냄새가 깔끔하게 정리돼서 안심하고 쓰고 있어요."</p>
-            <strong>김OO 고객님 · 패브릭 4인 소파 케어</strong>
+            <div class="review-thumb">
+              <img src="assets/review/review-washer.jpg" alt="분해 세척 후 깨끗해진 드럼세탁기 내부 통" loading="lazy" />
+            </div>
+            <div class="review-meta">
+              <span class="review-tag">세탁기 내부청소</span>
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+            </div>
+            <p>"빨래에서 자꾸 쉰내가 나고 고무패킹에 검은 곰팡이가 보여서 맡겼어요. 통을 분해해서 보여주시는데 안쪽에 낀 찌든 때를 보고 깜짝 놀랐네요. 세척 후에는 통 안쪽이 반짝반짝하고 빨래 냄새도 싹 사라졌습니다. 1년에 한 번씩은 꼭 맡기려고요."</p>
+            <strong>정O화 고객님 · 드럼세탁기 분해 세척</strong>
           </article>
           <article class="card review-card">
-            <p>"작업 전에 바닥 보양부터 꼼꼼히 해주시고 공정별로 설명해 주셔서 믿음이 갔습니다."</p>
-            <strong>박OO 고객님 · 퀸 매트리스 + 소파 케어</strong>
+            <div class="review-thumb">
+              <img src="assets/review/review-sofa.jpg" alt="소파 클리닝을 위해 준비된 습식 청소기, 물필터 청소기, 스팀 청소기 장비" loading="lazy" />
+            </div>
+            <div class="review-meta">
+              <span class="review-tag">소파청소</span>
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+            </div>
+            <p>"밝은 색 패브릭 소파라 손때랑 팔걸이 얼룩이 늘 신경 쓰였어요. 전문 장비를 여러 대 챙겨 오셔서 흡입, 스팀, 습식 세척까지 단계별로 꼼꼼하게 해주셨고요. 작업이 끝나니 처음 샀을 때 색이 돌아온 것 같아요. 건조도 생각보다 빨라서 그날 저녁부터 바로 앉았습니다."</p>
+            <strong>최O영 고객님 · 3인 패브릭 소파 케어</strong>
           </article>
           <article class="card review-card">
-            <p>"마무리 향까지 은은하고 쾌적해서 거실 공기가 한결 산뜻해졌어요."</p>
-            <strong>이OO 고객님 · 거실 토탈 클리닝</strong>
+            <div class="review-thumb">
+              <img src="assets/review/review-mattress.jpg" alt="습식 노즐로 침대 매트리스 표면을 세척하는 모습" loading="lazy" />
+            </div>
+            <div class="review-meta">
+              <span class="review-tag">매트리스 청소</span>
+              <span class="review-stars" aria-label="별점 5점">★★★★★</span>
+            </div>
+            <p>"비염이 있어서 아침마다 재채기를 달고 살았는데, 매트리스 청소를 받고 나서 확실히 덜해졌어요. 노즐로 오염물을 빨아들일 때 나오는 물 색을 보니 그동안 어디서 잤나 싶더라고요. 작업 과정도 하나하나 설명해 주셔서 믿고 맡길 수 있었습니다."</p>
+            <strong>김O원 고객님 · 퀸 매트리스 딥클리닝</strong>
           </article>
         </div>
       </div>
