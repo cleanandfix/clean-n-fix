@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="space">
 <head>
   <meta charset="UTF-8" />
+  <!-- 도메인·전화: data/site.json / 공정 단계: data/steps.json space -->
   <title>상가 계단·유리창 청소 공정 안내 | 클린앤픽스</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="클린앤픽스 상가 계단·유리창 청소는 현장 확인, 안전 준비, 건식 먼지 제거, 바닥 세정, 난간·창틀, 유리창 세정, 마무리 점검까지 8단계 공정으로 진행합니다. 무료 견적 010-4590-8875" />
@@ -9,7 +10,11 @@
   <meta name="author" content="클린앤픽스" />
   <meta name="robots" content="index, follow" />
   <meta name="format-detection" content="telephone=yes" />
+  <!-- TODO 도메인 구매시 변경할 곳 -->
   <link rel="canonical" href="https://cleanandfix.github.io/clean-n-fix/space.html" />
+
+  <!-- Google Search Console -->
+  <meta name="google-site-verification" content="XrOXJmOJkGerTyhE4SbT16BVe5wkN-o1KWM9F8lPONY" />
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon/favicon.ico" sizes="any" />
@@ -18,8 +23,9 @@
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon/favicon-48x48.png" />
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
+  <meta name="application-name" content="클린앤픽스" />
 
-  <!-- Open Graph -->
+  <!-- Open Graph (카카오, 네이버, 페이스북 공유) -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="클린앤픽스" />
@@ -27,6 +33,9 @@
   <meta property="og:description" content="상가·오피스 계단과 유리창을 공간 조건에 맞춰 정기·비정기로 관리합니다. 무료 견적 010-4590-8875" />
   <meta property="og:url" content="https://cleanandfix.github.io/clean-n-fix/space.html" />
   <meta property="og:image" content="https://i.ifh.cc/rtOktN.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="클린앤픽스 계단·유리창 8단계 공정" />
 
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/motion.css" />
@@ -36,7 +45,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-logo"><img src="assets/CF_logo.png" alt="클린앤픽스 로고" class="brand-logo-img" /></a>
+      <a href="index.html#top" class="brand-logo"><img src="assets/CF_logo.png" alt="클린앤픽스 로고" class="brand-logo-img" /></a>
       <nav class="main-nav" aria-label="주요 메뉴">
         <a href="index.html#service">서비스 소개</a>
         <a href="process.html">청소 방식</a>
@@ -45,7 +54,8 @@
         <a href="index.html#review">고객 후기</a>
       </nav>
       <div class="header-actions">
-        <a href="tel:010-4590-8875" class="tel-link">010-4590-8875</a>
+        <!-- 전화 (site.json / 전화번호) -->
+        <a href="tel:010-4590-8875" class="tel-link" data-site-phone>010-4590-8875</a>
         <button type="button" class="btn-primary" id="openQuoteModal">무료 견적 신청</button>
       </div>
     </div>
@@ -73,6 +83,7 @@
           <h2>8단계 클리닝 공정</h2>
           <p>이용객 통행과 안전을 먼저 고려해 작업 시간을 조율하고, 바닥 소재에 맞춰 세정합니다.</p>
         </div>
+        <!-- 공정 (steps.json / space 8단계 공정 데이터 렌더링) -->
         <div class="grid-4" id="processGrid" data-process="space"></div>
       </div>
     </section>
@@ -95,49 +106,66 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>클린앤픽스</strong>
-        <p>대표번호: 010-4590-8875 · 상담 및 견적 문의 가능</p>
+      <!-- 푸터 (site.json / 상호·사업자정보·SNS) -->
+      <div class="footer-main">
+        <strong class="footer-brand" data-site-name>클린앤픽스</strong>
+        <nav class="footer-legal" aria-label="약관">
+          <a href="#">이용약관</a>
+          <span aria-hidden="true">|</span>
+          <a href="#">개인정보 처리방침</a>
+        </nav>
+        <div class="footer-biz">
+          <p>본사: <span data-site-address>(주소)</span></p>
+          <p>
+            대표전화 <a href="tel:010-4590-8875" data-site-phone>010-4590-8875</a>
+            <span aria-hidden="true"> | </span>
+            메일 <a href="#" data-site-email>(이메일)</a>
+            <span aria-hidden="true"> | </span>
+            FAX <span data-site-fax>(팩스)</span>
+          </p>
+          <p>
+            대표이사 <span data-site-ceo>(성명)</span>
+            <span aria-hidden="true"> | </span>
+            사업자등록번호 <span data-site-biz-no>000-00-00000</span>
+            <span aria-hidden="true"> | </span>
+            <a href="#" data-site-biz-check target="_blank" rel="noopener noreferrer">사업자정보확인</a>
+          </p>
+          <p>
+            통신판매업 신고번호 <span data-site-mail-order>제0000-00-0000호</span>
+            <span aria-hidden="true"> | </span>
+            호스팅 서비스 제공자 <span data-site-hosting>GitHub Pages</span>
+          </p>
+          <p>
+            개인정보담당자 <span data-site-privacy-officer>(성명)</span>
+            (<a href="#" data-site-privacy-email>(이메일)</a>)
+          </p>
+        </div>
+        <p class="copyright" data-site-copyright>© 2026 CLEAN &amp; FIX. All rights reserved.</p>
       </div>
-      <p class="copyright">© 2026 CLEAN &amp; FIX. All rights reserved.</p>
+      <nav class="footer-sns" aria-label="소셜 미디어">
+        <a href="#" class="footer-sns-link" data-site-sns="instagram" aria-label="인스타그램">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.05" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="footer-sns-link" data-site-sns="youtube" aria-label="유튜브">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.4" y="6.2" width="19.2" height="11.6" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.4v5.2l5.2-2.6z" fill="currentColor"/></svg>
+        </a>
+        <a href="#" class="footer-sns-link footer-sns-text" data-site-sns="blog" aria-label="블로그">blog</a>
+        <a href="#" class="footer-sns-link footer-sns-text" data-site-sns="channel" aria-label="카카오채널">ch</a>
+      </nav>
     </div>
   </footer>
 
-  <div class="modal-backdrop" id="quoteModal" aria-hidden="true">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
-      <div class="modal-header">
-        <h3 id="quoteModalTitle">무료 견적 신청</h3>
-        <button type="button" class="modal-close" id="closeQuoteModal" aria-label="닫기">×</button>
-      </div>
-      <form id="quoteForm" class="quote-form">
-        <label>
-          선택 항목
-          <input type="text" name="plan" id="quotePlanInput" placeholder="예: 3~4인용 소파 / 퀸 매트리스" />
-        </label>
-        <label>
-          성함
-          <input type="text" name="name" required placeholder="성함을 입력해 주세요" />
-        </label>
-        <label>
-          연락처
-          <input type="tel" name="phone" required placeholder="010-0000-0000" />
-        </label>
-        <label>
-          문의 내용 (품목, 크기, 오염 상태 등)
-          <textarea name="message" rows="4" placeholder="소재나 얼룩 위치 등을 편하게 적어주세요."></textarea>
-        </label>
-        <button type="submit" class="btn-primary full-width">견적 요청 보내기</button>
-      </form>
-    </div>
-  </div>
-
-  <a href="tel:010-4590-8875" class="fab-call" aria-label="전화 상담 010-4590-8875">
+  <!-- 전화 버튼 (site.json / 전화번호) -->
+  <a href="tel:010-4590-8875" class="fab-call" data-site-phone aria-label="전화 상담 010-4590-8875">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
   </a>
 
   <div class="scroll-progress" aria-hidden="true"></div>
-
+  <!-- 견적 모달 (quote-modal.html / 견적 신청 창) -->
+  <!-- JSON 로드 (data.js / site.json, plans.json, faq.json, reviews.json, steps.json) -->
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/seo.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/motion.js"></script>
 </body>
 </html>

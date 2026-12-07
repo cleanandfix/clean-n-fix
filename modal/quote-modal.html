@@ -1,0 +1,27 @@
+<div class="modal-backdrop" id="quoteModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+    <div class="modal-header">
+      <h3 id="quoteModalTitle">무료 견적 신청</h3>
+      <button type="button" class="modal-close" id="closeQuoteModal" aria-label="닫기">×</button>
+    </div>
+    <form id="quoteForm" class="quote-form">
+      <label>
+        선택 항목
+        <input type="text" name="plan" id="quotePlanInput" placeholder="예: 3~4인용 소파 / 퀸 매트리스" />
+      </label>
+      <label>
+        성함
+        <input type="text" name="name" required placeholder="성함을 입력해 주세요" />
+      </label>
+      <label>
+        연락처
+        <input type="tel" name="phone" required placeholder="010-0000-0000" />
+      </label>
+      <label>
+        문의 내용 (품목, 크기, 오염 상태 등)
+        <textarea name="message" rows="4" placeholder="소재나 얼룩 위치 등을 편하게 적어주세요."></textarea>
+      </label>
+      <button type="submit" class="btn-primary full-width">견적 요청 보내기</button>
+    </form>
+  </div>
+</div>

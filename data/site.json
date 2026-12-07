@@ -1,0 +1,28 @@
+{
+  "origin": "https://cleanandfix.github.io/clean-n-fix",
+  "name": "클린앤픽스",
+  "alternateName": "CLEAN & FIX",
+  "phone": "010-4590-8875",
+  "phoneSchema": "+82-10-4590-8875",
+  "areaServed": ["서울특별시", "경기도", "인천광역시"],
+  "areaLabel": "서울·경기·인천",
+  "googleVerification": "XrOXJmOJkGerTyhE4SbT16BVe5wkN-o1KWM9F8lPONY",
+  "ogImage": "https://i.ifh.cc/rtOktN.jpg",
+  "copyrightYear": 2026,
+  "address": "(주소)",
+  "email": "(이메일)",
+  "fax": "(팩스)",
+  "ceo": "(성명)",
+  "businessNumber": "000-00-00000",
+  "businessCheckUrl": "#",
+  "mailOrderNumber": "제0000-00-0000호",
+  "hosting": "GitHub Pages",
+  "privacyOfficer": "(성명)",
+  "privacyOfficerEmail": "(이메일)",
+  "sns": {
+    "instagram": "#",
+    "youtube": "#",
+    "blog": "#",
+    "channel": "#"
+  }
+}

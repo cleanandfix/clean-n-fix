@@ -1,6 +1,9 @@
 {
   "name": "클린앤픽스",
   "short_name": "클린앤픽스",
+  "lang": "ko",
+  "description": "서울·경기·인천 출장 소파·매트리스·카펫 청소와 에어컨·세탁기 케어",
+  "start_url": "./",
   "icons": [
     {
       "src": "assets/favicon/android-chrome-192x192.png",
