@@ -3,7 +3,7 @@
 서울·경기·인천 출장 홈케어 업체 **클린앤픽스**의 정적 사이트입니다.  
 요금·FAQ·후기·연락처는 HTML이 아니라 `data/*.json` 에서 읽어 그립니다.
 
-- 라이브: [https://cleanandfix.github.io/clean-n-fix/](https://cleanandfix.github.io/clean-n-fix/)
+- 라이브: [https://www.cleanandfix.co.kr/](https://www.cleanandfix.co.kr/)
 - 콘텐츠만 바꿀 때: **[GUIDE.md](GUIDE.md)** (비개발자용)
 
 ---
@@ -123,17 +123,17 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 
 1. 최신 코드가 GitHub Pages에 올라가 있는지 확인합니다.
 2. [Google Search Console](https://search.google.com/search-console) 속성:  
-   `https://cleanandfix.github.io/clean-n-fix/`
+   `https://www.cleanandfix.co.kr/`
 3. **sitemap 제출** — `Sitemaps` 에 아래 주소를 넣습니다.
 
-   `https://cleanandfix.github.io/clean-n-fix/sitemap.xml`
+   `https://www.cleanandfix.co.kr/sitemap.xml`
 
 4. **색인 요청** — URL 검사에서 아래를 넣고 “색인 생성 요청”을 합니다.
-   - `https://cleanandfix.github.io/clean-n-fix/`
-   - `https://cleanandfix.github.io/clean-n-fix/process.html`
-   - `https://cleanandfix.github.io/clean-n-fix/appliance.html`
-   - `https://cleanandfix.github.io/clean-n-fix/space.html`
-5. 며칠 뒤 구글에서 `site:cleanandfix.github.io/clean-n-fix` 로 검색해 색인을 확인합니다.
+   - `https://www.cleanandfix.co.kr/`
+   - `https://www.cleanandfix.co.kr/process.html`
+   - `https://www.cleanandfix.co.kr/appliance.html`
+   - `https://www.cleanandfix.co.kr/space.html`
+5. 며칠 뒤 구글에서 `site:www.cleanandfix.co.kr` 로 검색해 색인을 확인합니다.
 
 ### 네이버
 
@@ -143,7 +143,7 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 2. 소유 확인용 HTML 태그를 받으면 `index.html` 의 `NAVER_VERIFICATION_CODE` 를 **그 코드로 교체**합니다.
 3. 사이트맵 주소는 구글과 같습니다.
 
-   `https://cleanandfix.github.io/clean-n-fix/sitemap.xml`
+   `https://www.cleanandfix.co.kr/sitemap.xml`
 
 4. **네이버 스마트플레이스**에 업체를 만듭니다.  
    상호 `클린앤픽스`, 전화 `010-4590-8875`, 지역 **서울·경기·인천 출장**, 웹사이트 URL을 사이트와 **똑같이** 적습니다.

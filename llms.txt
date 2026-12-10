@@ -7,7 +7,7 @@
 - 상호: 클린앤픽스 (CLEAN & FIX)
 - 서비스 지역: 서울특별시, 경기도, 인천광역시
 - 전화: 010-4590-8875
-- 웹사이트: https://cleanandfix.github.io/clean-n-fix/
+- 웹사이트: https://www.cleanandfix.co.kr/
 
 ## 서비스
 
@@ -27,7 +27,7 @@
 
 ## 페이지
 
-- [홈](https://cleanandfix.github.io/clean-n-fix/): 서비스 소개, 요금, FAQ, 고객 후기
-- [소파·매트리스·카펫 공정](https://cleanandfix.github.io/clean-n-fix/process.html)
-- [에어컨·세탁기 공정](https://cleanandfix.github.io/clean-n-fix/appliance.html)
-- [상가 계단·유리창 공정](https://cleanandfix.github.io/clean-n-fix/space.html)
+- [홈](https://www.cleanandfix.co.kr/): 서비스 소개, 요금, FAQ, 고객 후기
+- [소파·매트리스·카펫 공정](https://www.cleanandfix.co.kr/process.html)
+- [에어컨·세탁기 공정](https://www.cleanandfix.co.kr/appliance.html)
+- [상가 계단·유리창 공정](https://www.cleanandfix.co.kr/space.html)

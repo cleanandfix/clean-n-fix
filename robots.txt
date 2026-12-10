@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cleanandfix.github.io/clean-n-fix/sitemap.xml
+Sitemap: https://www.cleanandfix.co.kr/sitemap.xml
