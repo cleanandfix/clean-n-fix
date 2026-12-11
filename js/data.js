@@ -55,14 +55,38 @@
    * 사이트 설정·요금·FAQ·후기·공정 JSON을 한 번에 불러 메모리에 넣어둠.
    * 사용처: js/main.js
    */
+  /**
+   * fetch 가 막힌 경우(파일을 더블클릭해 file:// 로 연 경우) 사본 데이터를 불러옴.
+   * 사용처: loadData
+   */
+  function loadFallback() {
+    if (root.CNF_FALLBACK_DATA) return Promise.resolve(root.CNF_FALLBACK_DATA);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "js/data-fallback.js";
+      script.onload = () =>
+        root.CNF_FALLBACK_DATA ? resolve(root.CNF_FALLBACK_DATA) : reject(new Error("사본 데이터가 비어 있습니다"));
+      script.onerror = () => reject(new Error("js/data-fallback.js 를 불러오지 못했습니다"));
+      document.head.appendChild(script);
+    });
+  }
+
+  CNF.loadFallback = loadFallback;
+
   CNF.loadData = async function () {
-    const [site, plans, faq, reviews, steps] = await Promise.all([
-      loadJson(DATA_FILES.site),
-      loadJson(DATA_FILES.plans),
-      loadJson(DATA_FILES.faq),
-      loadJson(DATA_FILES.reviews),
-      loadJson(DATA_FILES.steps)
-    ]);
+    let site, plans, faq, reviews, steps;
+    try {
+      [site, plans, faq, reviews, steps] = await Promise.all([
+        loadJson(DATA_FILES.site),
+        loadJson(DATA_FILES.plans),
+        loadJson(DATA_FILES.faq),
+        loadJson(DATA_FILES.reviews),
+        loadJson(DATA_FILES.steps)
+      ]);
+    } catch (error) {
+      console.warn("JSON 을 불러오지 못해 사본 데이터(js/data-fallback.js)를 사용합니다.", error);
+      ({ site, plans, faq, reviews, steps } = await loadFallback());
+    }
 
     CNF.config = site;
     CNF.content = { plans, faq, reviews, steps };

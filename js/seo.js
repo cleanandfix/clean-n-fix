@@ -14,6 +14,8 @@
     if (!config || !content) return;
 
     const page = document.documentElement.getAttribute("data-page") || "home";
+    // 약관·방침 같은 정적 페이지는 canonical/JSON-LD를 HTML 그대로 둠
+    if (page === "privacy" || page === "terms") return;
 
     const processPages = {
       process: {

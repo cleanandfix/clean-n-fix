@@ -1254,3 +1254,174 @@ a {
   color: var(--primary);
   font-size: 16px;
 }
+
+/* 개인정보 처리방침 (privacy.html) */
+.legal-doc {
+  color: var(--text-main);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.legal-intro {
+  padding: 20px 22px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 28px;
+}
+
+.legal-toc {
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 40px;
+}
+
+.legal-toc strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+  font-size: 14px;
+}
+
+.legal-toc a {
+  color: var(--text-sub);
+}
+
+.legal-toc a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.legal-section {
+  padding-top: 8px;
+  margin-bottom: 36px;
+  scroll-margin-top: 90px;
+}
+
+.legal-section h2 {
+  font-size: 18px;
+  font-weight: 800;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--primary-soft);
+}
+
+.legal-section p {
+  margin: 0 0 10px;
+}
+
+.legal-section ol,
+.legal-section ul {
+  margin: 0 0 10px;
+  padding-left: 22px;
+}
+
+.legal-section li {
+  margin-bottom: 6px;
+}
+
+.legal-note {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.legal-table-wrap {
+  overflow-x: auto;
+  margin: 6px 0 14px;
+}
+
+.legal-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.legal-table th,
+.legal-table td {
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-table th {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.legal-contact {
+  margin: 8px 0 14px;
+  padding: 16px 20px;
+  background: var(--bg-muted);
+  border-radius: var(--radius);
+}
+
+.legal-contact div {
+  display: flex;
+  gap: 16px;
+}
+
+.legal-contact dt {
+  min-width: 140px;
+  font-weight: 700;
+}
+
+.legal-contact dd {
+  margin: 0;
+}
+
+.legal-section a,
+.legal-contact a {
+  color: var(--primary);
+}
+
+.legal-date {
+  margin-top: 16px !important;
+  font-weight: 700;
+}
+
+.footer-legal .footer-privacy {
+  font-weight: 700;
+}
+
+/* 견적 모달: 개인정보 수집 동의 */
+.quote-form .consent-box {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--text-sub);
+  line-height: 1.5;
+}
+
+.quote-form .consent-box input {
+  width: auto;
+  margin-top: 2px;
+}
+
+.quote-form .consent-box a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .legal-toc ol {
+    columns: 1;
+  }
+
+  .legal-contact div {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 8px;
+  }
+}

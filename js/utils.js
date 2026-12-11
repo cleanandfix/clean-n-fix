@@ -107,9 +107,17 @@
   CNF.loadQuoteModal = async function () {
     if (document.getElementById("quoteModal")) return;
 
-    const res = await fetch("modal/quote-modal.html");
-    if (!res.ok) throw new Error("modal/quote-modal.html 를 불러오지 못했습니다");
-    const html = await res.text();
+    let html;
+    try {
+      const res = await fetch("modal/quote-modal.html");
+      if (!res.ok) throw new Error("modal/quote-modal.html 를 불러오지 못했습니다");
+      html = await res.text();
+    } catch (error) {
+      // 파일을 더블클릭해 연 경우(file://) 사본 사용
+      const fallback = CNF.loadFallback ? await CNF.loadFallback() : null;
+      if (!fallback || !fallback.quoteModalHtml) throw error;
+      html = fallback.quoteModalHtml;
+    }
     document.body.insertAdjacentHTML("beforeend", html);
   };
 
