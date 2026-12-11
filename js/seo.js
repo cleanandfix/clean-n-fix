@@ -214,7 +214,10 @@
     const info = processPages[page];
     const canonical = info ? pageUrl(info.path) : pageUrl("/");
     setAttr('link[rel="canonical"]', "href", canonical);
-    setAttr('meta[property="og:url"]', "content", canonical);
+    setAttr('meta[property="og:url"]', "content", pageUrl("/"));
+    setAttr('meta[property="og:title"]', "content", "클린앤픽스 | 서울·경기·인천 출장 토탈 홈케어, 보이지 않는 곳까지 깔끔하게");
+    setAttr('meta[property="og:description"]', "content", "서울·경기·인천 출장 소파·매트리스·카펫 청소와 에어컨·세탁기 케어를 한 번에. 무료 견적 010-4590-8875");
+    setAttr('meta[property="og:image:alt"]', "content", "클린앤픽스 서울·경기·인천 토탈 홈케어");
     setAttr('meta[property="og:image"]', "content", config.ogImage);
     setAttr('meta[name="twitter:image"]', "content", config.ogImage);
     setAttr('meta[name="google-site-verification"]', "content", config.googleVerification);
