@@ -6,11 +6,11 @@
   const CNF = (root.CNF = root.CNF || {});
 
   const DATA_FILES = {
-    site: "data/site.json",
-    plans: "data/plans.json",
-    faq: "data/faq.json",
-    reviews: "data/reviews.json",
-    steps: "data/steps.json"
+    site: "/data/site.json",
+    plans: "/data/plans.json",
+    faq: "/data/faq.json",
+    reviews: "/data/reviews.json",
+    steps: "/data/steps.json"
   };
 
   /**

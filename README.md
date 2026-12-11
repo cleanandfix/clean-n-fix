@@ -13,9 +13,13 @@
 | 파일 | 주소 | 역할 |
 | --- | --- | --- |
 | `index.html` | `/` | 홈. 서비스 소개, 요금, FAQ, 후기 |
-| `process.html` | `/process.html` | 소파·매트리스·카펫 8단계 공정 |
-| `appliance.html` | `/appliance.html` | 에어컨·세탁기 8단계 공정 |
-| `space.html` | `/space.html` | 상가 계단·유리창 8단계 공정 |
+| `process.html` | `/process` | 소파·매트리스·카펫 8단계 공정 |
+| `appliance.html` | `/appliance` | 에어컨·세탁기 8단계 공정 |
+| `space.html` | `/space` | 상가 계단·유리창 8단계 공정 |
+| `privacy.html` | `/privacy` | 개인정보 처리방침 |
+| `terms.html` | `/terms` | 이용약관 |
+
+파일은 루트의 `process.html` 그대로 둡니다. GitHub Pages가 이 파일을 `/process` 로도 보여 주고, `js/router.js` 가 주소창의 `.html` 을 지웁니다. 검색엔진에는 `.html` 없는 주소만 제출합니다.
 
 네 페이지 모두 같은 헤더·푸터·견적 모달을 쓰고, `<html data-page="home|process|appliance|space">` 로 SEO 종류만 갈립니다.
 
@@ -25,7 +29,8 @@
 
 ```text
 clean-n-fix/
-├── index.html / process.html / appliance.html / space.html
+├── index.html / process.html / appliance.html / space.html / privacy.html / terms.html
+├── 404.html                   없는 주소. 끝의 / 가 붙은 주소를 /process 처럼 다시 보냄
 ├── GUIDE.md                   콘텐츠 수정 안내
 ├── README.md                  이 파일
 ├── robots.txt                 크롤 허용 + sitemap 위치
@@ -42,6 +47,7 @@ clean-n-fix/
 ├── modal/
 │   └── quote-modal.html       공통 견적 신청 창
 ├── js/
+│   ├── router.js              주소창에서 .html 제거
 │   ├── main.js                진입점. JSON으로 화면 렌더
 │   ├── data.js                data/*.json 로드
 │   ├── seo.js                 canonical, OG, JSON-LD
@@ -98,7 +104,7 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 
 - [ ] 독립 도메인 연결 시 주소 일괄 변경
   - `data/site.json` 의 `origin` (JS canonical / OG / JSON-LD 가 여기를 봄)
-  - `index.html`, `process.html`, `appliance.html`, `space.html` 의 `canonical`, `og:url` (`TODO 도메인 구매시 변경할 곳` — JS 없는 크롤러용 폴백)
+  - `index.html`, `process.html`, `appliance.html`, `space.html` 의 `canonical`, `og:url` (JS 없는 크롤러용 폴백)
   - `robots.txt`, `sitemap.xml`, `llms.txt` 안의 GitHub Pages URL
 - [ ] 요금 안내 출장비 문구 (`index.html` 요금 섹션 `TODO: 출장비 관련 안내 추가 필요`)
 - [ ] 네이버 서치어드바이저 코드를 `index.html` 의 `NAVER_VERIFICATION_CODE` 에 넣기
@@ -130,9 +136,9 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 
 4. **색인 요청** — URL 검사에서 아래를 넣고 “색인 생성 요청”을 합니다.
    - `https://www.cleanandfix.co.kr/`
-   - `https://www.cleanandfix.co.kr/process.html`
-   - `https://www.cleanandfix.co.kr/appliance.html`
-   - `https://www.cleanandfix.co.kr/space.html`
+   - `https://www.cleanandfix.co.kr/process`
+   - `https://www.cleanandfix.co.kr/appliance`
+   - `https://www.cleanandfix.co.kr/space`
 5. 며칠 뒤 구글에서 `site:www.cleanandfix.co.kr` 로 검색해 색인을 확인합니다.
 
 ### 네이버

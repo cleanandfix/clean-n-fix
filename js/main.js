@@ -13,6 +13,16 @@
 
   const { content, escapeHtml } = CNF;
 
+  /**
+   * JSON의 assets/... 경로를 사이트 루트 기준으로 바꿉니다.
+   * 페이지 주소가 달라도 이미지가 사이트 루트에서 불러와지게 합니다.
+   */
+  function publicSrc(src) {
+    if (!src) return "";
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src)) return src;
+    return `/${src.replace(/^\.\//, "")}`;
+  }
+
   /** 숫자를 화면용 원화 문구로. 사용처: renderPricing */
   function formatWon(value) {
     return `${Number(value).toLocaleString("ko-KR")}원`;
@@ -237,7 +247,7 @@
     list.innerHTML = content.reviews
       .map((item) => {
         const thumb = item.imgSrc
-          ? `<div class="review-thumb"><img src="${escapeHtml(item.imgSrc)}" alt="${escapeHtml(item.imgAlt || "")}" loading="lazy" /></div>`
+          ? `<div class="review-thumb"><img src="${escapeHtml(publicSrc(item.imgSrc))}" alt="${escapeHtml(item.imgAlt || "")}" loading="lazy" /></div>`
           : "";
         const tag = item.tag ? `<span class="review-tag">${escapeHtml(item.tag)}</span>` : "";
         const stars = item.stars
@@ -274,7 +284,7 @@
         if (!item.imgSrc) classes.push("no-thumb");
         if (item.iconSrc) classes.push("has-icon");
         const thumb = item.imgSrc
-          ? `<div class="step-thumb"><img src="${escapeHtml(item.imgSrc)}" alt="${escapeHtml(item.step)} ${escapeHtml(item.title)}" loading="lazy" onerror="this.remove();" /></div>`
+          ? `<div class="step-thumb"><img src="${escapeHtml(publicSrc(item.imgSrc))}" alt="${escapeHtml(item.step)} ${escapeHtml(item.title)}" loading="lazy" onerror="this.remove();" /></div>`
           : "";
         const head = item.iconSrc
           ? `<div class="step-head">
@@ -282,7 +292,7 @@
                 <span class="step-code">${escapeHtml(item.step)}</span>
                 <h3>${escapeHtml(item.title)}</h3>
               </div>
-              <img class="step-icon" src="${escapeHtml(item.iconSrc)}" alt="" loading="lazy" onerror="this.remove();" />
+              <img class="step-icon" src="${escapeHtml(publicSrc(item.iconSrc))}" alt="" loading="lazy" onerror="this.remove();" />
             </div>`
           : `<span class="step-code">${escapeHtml(item.step)}</span>
             <h3>${escapeHtml(item.title)}</h3>`;
@@ -305,7 +315,7 @@
   function loadMotion() {
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "js/motion.js";
+      script.src = "/js/motion.js";
       script.onload = resolve;
       script.onerror = () => reject(new Error("js/motion.js 를 불러오지 못했습니다"));
       document.body.appendChild(script);

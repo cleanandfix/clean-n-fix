@@ -19,21 +19,21 @@
 
     const processPages = {
       process: {
-        path: "process.html",
+        path: "process",
         stepsKey: "sofa",
         serviceName: "소파·매트리스·카펫 케어",
         howToName: `${config.name} 소파·매트리스·카펫 8단계 클리닝 공정`,
         howToDesc: `${config.areaLabel} 출장 소파·매트리스·카펫 케어는 사진 상담부터 아로마 마무리까지 표준화된 8단계로 진행합니다.`
       },
       appliance: {
-        path: "appliance.html",
+        path: "appliance",
         stepsKey: "appliance",
         serviceName: "에어컨·세탁기 청소·수리",
         howToName: `${config.name} 에어컨·세탁기 8단계 청소·수리 공정`,
         howToDesc: `${config.areaLabel} 출장 에어컨·세탁기 케어는 증상 상담부터 분해 세척, 시운전까지 표준화된 8단계로 진행합니다.`
       },
       space: {
-        path: "space.html",
+        path: "space",
         stepsKey: "space",
         serviceName: "상가 계단·유리창 청소",
         howToName: `${config.name} 상가 계단·유리창 8단계 청소 공정`,

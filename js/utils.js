@@ -109,7 +109,7 @@
 
     let html;
     try {
-      const res = await fetch("modal/quote-modal.html");
+      const res = await fetch("/modal/quote-modal.html");
       if (!res.ok) throw new Error("modal/quote-modal.html 를 불러오지 못했습니다");
       html = await res.text();
     } catch (error) {

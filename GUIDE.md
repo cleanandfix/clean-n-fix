@@ -219,7 +219,7 @@ HTML·JS 를 만질 필요는 없습니다.
 - `robots.txt` 의 Sitemap 줄
 - `sitemap.xml` 의 `<loc>` 주소들
 - `llms.txt` 의 웹사이트 주소
-- `index.html`, `process.html`, `appliance.html`, `space.html` 안의 `canonical`, `og:url` (파일에 `TODO 도메인 구매시 변경할 곳` 표시가 있습니다)
+- `index.html`, `process.html`, `appliance.html`, `space.html` 안의 `canonical`, `og:url`
 
 예: `https://cleanandfix.github.io/clean-n-fix` → `https://www.실제도메인.co.kr`
 
