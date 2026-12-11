@@ -3,6 +3,8 @@
 **`data` 폴더의 JSON만** 고치면 요금, 후기, 질문, 연락처, 공정 문구가 바뀝니다.  
 HTML·JS 를 만질 필요는 없습니다.
 
+검색엔진이 자바스크립트 없이 읽는 공정·FAQ·후기 문장도 HTML에 들어 있습니다. JSON을 고친 뒤 `node scripts/refresh-seo-snapshot.js` 를 한 번 실행하면 그 문장과 구조화 데이터도 같이 갱신됩니다.
+
 개발·폴더 구조·검색엔진 등록은 [README.md](README.md) 를 보세요.
 
 ---

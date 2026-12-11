@@ -1,0 +1,13 @@
+# 로컬·비밀 파일. 사이트에 공개하는 전화번호와 사업자정보는 data/site.json 에 둡니다.
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+.vscode/
+.idea/
+
+# 사이트에 쓰이지 않는 디자인 시안. 공개 저장소에 올리지 않습니다.
+Claude outputs/

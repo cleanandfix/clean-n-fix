@@ -14,12 +14,11 @@
     if (!config || !content) return;
 
     const page = document.documentElement.getAttribute("data-page") || "home";
-    // 약관·방침 같은 정적 페이지는 canonical/JSON-LD를 HTML 그대로 둠
-    if (page === "privacy" || page === "terms") return;
 
     const processPages = {
       process: {
         path: "process",
+        crumb: "소파·매트리스·카펫 케어",
         stepsKey: "sofa",
         serviceName: "소파·매트리스·카펫 케어",
         howToName: `${config.name} 소파·매트리스·카펫 8단계 클리닝 공정`,
@@ -27,6 +26,7 @@
       },
       appliance: {
         path: "appliance",
+        crumb: "에어컨·세탁기 청소·수리",
         stepsKey: "appliance",
         serviceName: "에어컨·세탁기 청소·수리",
         howToName: `${config.name} 에어컨·세탁기 8단계 청소·수리 공정`,
@@ -34,11 +34,17 @@
       },
       space: {
         path: "space",
+        crumb: "상가 계단·유리창 청소",
         stepsKey: "space",
         serviceName: "상가 계단·유리창 청소",
         howToName: `${config.name} 상가 계단·유리창 8단계 청소 공정`,
         howToDesc: `${config.areaLabel} 출장 계단·유리창 케어는 현장 확인부터 세정, 마무리 점검까지 표준화된 8단계로 진행합니다.`
       }
+    };
+
+    const legalPages = {
+      privacy: { path: "privacy", crumb: "개인정보 처리방침" },
+      terms: { path: "terms", crumb: "이용약관" }
     };
 
     /** 기존 meta / link 태그의 속성 값을 변경. 사용처: applySeo 내부 */
@@ -128,6 +134,7 @@
         url: pageUrl("/"),
         telephone: config.phoneSchema,
         image: config.ogImage,
+        description: pageCopy().description,
         priceRange: `₩${minPrice.toLocaleString("ko-KR")}~`,
         areaServed: areaNodes(),
         hasOfferCatalog: {
@@ -161,13 +168,22 @@
       return all[info.stepsKey] || [];
     }
 
-    /** 8단계 공정 HowTo 스키마. 사용처: process / appliance / space graph */
-    function howToNode(info) {
+    /** 문서 제목·설명. 사용처: 소셜 메타, WebPage 스키마 */
+    function pageCopy() {
+      const description = document.querySelector('meta[name="description"]');
       return {
+        title: document.title.trim(),
+        description: description ? description.getAttribute("content") || "" : ""
+      };
+    }
+
+    /** 8단계 공정 HowTo 스키마. 사용처: process / appliance / space graph */
+    function howToNode(info, canonical) {
+      const node = {
         "@type": "HowTo",
+        "@id": `${canonical}#howto`,
         name: info.howToName,
         description: info.howToDesc,
-        totalTime: "PT1H30M",
         step: stepsFor(info).map((item, index) => ({
           "@type": "HowToStep",
           position: index + 1,
@@ -175,52 +191,125 @@
           text: item.desc
         }))
       };
+      if (info.stepsKey === "sofa") node.totalTime = "PT1H30M";
+      return node;
+    }
+
+    /** 사이트 공통 WebSite 노드. 사용처: graphForPage */
+    function websiteNode() {
+      return {
+        "@type": "WebSite",
+        "@id": `${pageUrl("/")}#website`,
+        url: pageUrl("/"),
+        name: config.name,
+        inLanguage: "ko-KR",
+        publisher: { "@id": `${pageUrl("/")}#business` }
+      };
+    }
+
+    /** 현재 문서 WebPage 노드. 사용처: graphForPage */
+    function webPageNode(canonical, extra) {
+      const copy = pageCopy();
+      return Object.assign(
+        {
+          "@type": "WebPage",
+          "@id": `${canonical}#webpage`,
+          url: canonical,
+          name: copy.title,
+          description: copy.description,
+          inLanguage: "ko-KR",
+          isPartOf: { "@id": `${pageUrl("/")}#website` }
+        },
+        extra || {}
+      );
+    }
+
+    /** 화면 경로와 같은 BreadcrumbList. 사용처: 홈 외 페이지 graph */
+    function breadcrumbNode(canonical, items) {
+      return {
+        "@type": "BreadcrumbList",
+        "@id": `${canonical}#breadcrumb`,
+        itemListElement: items.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: item.item
+        }))
+      };
+    }
+
+    /** 하위 페이지에서 홈 업체 노드를 가리키는 최소 정보. 사용처: graphForPage */
+    function businessRef() {
+      return {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": `${pageUrl("/")}#business`,
+        name: config.name,
+        url: pageUrl("/"),
+        telephone: config.phoneSchema,
+        image: config.ogImage,
+        areaServed: areaNodes()
+      };
     }
 
     /** 페이지 종류에 따라 넣을 JSON-LD 목록을 고름. 사용처: applySeo */
-    function graphForPage() {
+    function graphForPage(canonical) {
+      const legal = legalPages[page];
+      if (legal) {
+        return [
+          businessRef(),
+          websiteNode(),
+          webPageNode(canonical),
+          breadcrumbNode(canonical, [
+            { name: "홈", item: pageUrl("/") },
+            { name: legal.crumb, item: canonical }
+          ])
+        ];
+      }
+
       const info = processPages[page];
       if (info) {
         return [
-          howToNode(info),
+          businessRef(),
+          websiteNode(),
+          webPageNode(canonical, { mainEntity: { "@id": `${canonical}#howto` } }),
+          howToNode(info, canonical),
           {
             "@type": "Service",
+            "@id": `${canonical}#service`,
             name: info.serviceName,
-            provider: {
-              "@type": "HomeAndConstructionBusiness",
-              name: config.name,
-              telephone: config.phoneSchema,
-              url: pageUrl("/")
-            },
+            url: canonical,
+            provider: { "@id": `${pageUrl("/")}#business` },
             areaServed: areaNodes()
-          }
+          },
+          breadcrumbNode(canonical, [
+            { name: "홈", item: pageUrl("/") },
+            { name: "서비스 소개", item: `${pageUrl("/")}#service` },
+            { name: info.crumb, item: canonical }
+          ])
         ];
       }
 
       return [
         businessNode(),
-        {
-          "@type": "WebSite",
-          "@id": `${pageUrl("/")}#website`,
-          url: pageUrl("/"),
-          name: config.name,
-          inLanguage: "ko-KR",
-          publisher: { "@id": `${pageUrl("/")}#business` }
-        },
+        websiteNode(),
+        webPageNode(canonical, { about: { "@id": `${pageUrl("/")}#business` } }),
         faqNode()
       ];
     }
 
     const info = processPages[page];
-    const canonical = info ? pageUrl(info.path) : pageUrl("/");
+    const legal = legalPages[page];
+    const canonical = info || legal ? pageUrl((info || legal).path) : pageUrl("/");
+    const copy = pageCopy();
     setAttr('link[rel="canonical"]', "href", canonical);
-    setAttr('meta[property="og:url"]', "content", pageUrl("/"));
-    setAttr('meta[property="og:title"]', "content", "클린앤픽스 | 서울·경기·인천 출장 토탈 홈케어, 보이지 않는 곳까지 깔끔하게");
-    setAttr('meta[property="og:description"]', "content", "서울·경기·인천 출장 소파·매트리스·카펫 청소와 에어컨·세탁기 케어를 한 번에. 무료 견적 010-4590-8875");
-    setAttr('meta[property="og:image:alt"]', "content", "클린앤픽스 서울·경기·인천 토탈 홈케어");
+    setAttr('meta[property="og:url"]', "content", canonical);
+    setAttr('meta[property="og:title"]', "content", copy.title);
+    setAttr('meta[property="og:description"]', "content", copy.description);
+    setAttr('meta[property="og:image:alt"]', "content", copy.title);
     setAttr('meta[property="og:image"]', "content", config.ogImage);
-    setAttr('meta[name="twitter:image"]', "content", config.ogImage);
-    setAttr('meta[name="google-site-verification"]', "content", config.googleVerification);
+    if (config.googleVerification) {
+      setAttr('meta[name="google-site-verification"]', "content", config.googleVerification);
+    }
 
     document.querySelectorAll('script[type="application/ld+json"][data-cnf-seo]').forEach((el) => el.remove());
     const script = document.createElement("script");
@@ -228,7 +317,7 @@
     script.setAttribute("data-cnf-seo", "true");
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
-      "@graph": graphForPage()
+      "@graph": graphForPage(canonical)
     });
     document.head.appendChild(script);
   };

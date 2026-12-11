@@ -107,8 +107,8 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
   - `index.html`, `process.html`, `appliance.html`, `space.html` 의 `canonical`, `og:url` (JS 없는 크롤러용 폴백)
   - `robots.txt`, `sitemap.xml`, `llms.txt` 안의 GitHub Pages URL
 - [ ] 요금 안내 출장비 문구 (`index.html` 요금 섹션 `TODO: 출장비 관련 안내 추가 필요`)
-- [ ] 네이버 서치어드바이저 코드를 `index.html` 의 `NAVER_VERIFICATION_CODE` 에 넣기
-- [ ] `index.html` 의 플레이스홀더 `GOOGLE_VERIFICATION_CODE` 태그 제거 (위에 실제 구글 확인 태그가 이미 있음)
+- [x] 네이버 서치어드바이저 코드를 `index.html` 에 넣기
+- [x] `index.html` 의 플레이스홀더 `GOOGLE_VERIFICATION_CODE` 태그 제거 (실제 구글 확인 태그만 남김)
 - [ ] 카카오/문자 공유용 `ogImage` (`data/site.json`) 를 자체 호스팅 이미지로 바꿀지 검토
 - [ ] 푸터 사업자정보 실값 (`data/site.json` 주소·등록번호·메일·SNS). 이용약관·개인정보 처리방침 페이지는 아직 `#`
 
@@ -146,7 +146,7 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 국내 청소 검색은 네이버 비중이 큽니다.
 
 1. [네이버 서치어드바이저](https://searchadvisor.naver.com/)에 사이트를 등록합니다.
-2. 소유 확인용 HTML 태그를 받으면 `index.html` 의 `NAVER_VERIFICATION_CODE` 를 **그 코드로 교체**합니다.
+2. 소유 확인용 HTML 태그는 `index.html` 에 들어 있습니다. 코드를 새로 받으면 그 태그의 `content` 만 교체합니다.
 3. 사이트맵 주소는 구글과 같습니다.
 
    `https://www.cleanandfix.co.kr/sitemap.xml`
@@ -160,14 +160,6 @@ JSON을 `file://` 로 열면 fetch 가 막혀 요금·FAQ가 비어 보입니다
 
 [Google 비즈니스 프로필](https://www.google.com/business/)을 만듭니다.  
 상호, 전화, 출장 지역, 웹사이트 URL을 사이트·스마트플레이스와 맞춥니다.
-
-### 사이트에서 한 가지 정리
-
-`index.html` 에 구글 확인 태그가 **두 개** 있습니다. 위에 있는 실제 코드는 두고, 아래 플레이스홀더는 지웁니다.
-
-```html
-<meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE" />
-```
 
 ### 독립 도메인을 연결한 뒤
 
